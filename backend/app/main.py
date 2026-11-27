@@ -2,6 +2,7 @@
 from fastapi import FastAPI, Depends
 from app.auth import get_authenticated_user
 from app.routes import router as resource_router
+from app.whatsapp import router as whatsapp_router
 
 app = FastAPI(
     title="EduVault API",
@@ -10,6 +11,7 @@ app = FastAPI(
 )
 
 app.include_router(resource_router)
+app.include_router(whatsapp_router)
 
 
 @app.get("/")
